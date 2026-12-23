@@ -1,5 +1,5 @@
 # User Security Dashboard
-
+![Tests](https://github.com/harshala117/user-security-dashboard/actions/workflows/tests.yml/badge.svg)
 A small full-stack app that shows which user accounts may be a security
 risk because of old passwords, inactivity or missing MFA.
 

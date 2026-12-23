@@ -14,6 +14,7 @@ risk because of old passwords, inactivity or missing MFA.
 - Risk level for each user, with the riskiest first
 - "Data issue" badge for dates that should not be possible
 - Unit tests for the Go API and the frontend logic
+- Summary cards for total users, critical risk, disabled MFA and data issues
 
 ## Tech stack
 

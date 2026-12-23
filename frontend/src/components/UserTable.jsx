@@ -23,9 +23,9 @@ function UserRow({ user }) {
   const issues = getDataIssues(user);
 
   return (
-    <TableRow>
+    <TableRow hover>
       <TableCell>
-        {user.name}
+        <strong>{user.name}</strong>
         {issues.length > 0 && (
           <>
             {" "}
@@ -36,16 +36,23 @@ function UserRow({ user }) {
           </>
         )}
       </TableCell>
-      <TableCell>{formatDate(user.createDate)}</TableCell>
-      <TableCell>{formatDate(user.passwordChangedDate)}</TableCell>
+      <TableCell sx={{ whiteSpace: "nowrap" }}>{formatDate(user.createDate)}</TableCell>
+      <TableCell sx={{ whiteSpace: "nowrap" }}>{formatDate(user.passwordChangedDate)}</TableCell>
       <TableCell sx={user.daysSinceChange > PASSWORD_LIMIT ? RED : {}}>
         {user.daysSinceChange}
       </TableCell>
-      <TableCell>{formatDate(user.lastAccessDate)}</TableCell>
+      <TableCell sx={{ whiteSpace: "nowrap" }}>{formatDate(user.lastAccessDate)}</TableCell>
       <TableCell sx={user.daysSinceAccess >= ACCESS_LIMIT ? ORANGE : {}}>
         {user.daysSinceAccess}
       </TableCell>
-      <TableCell>{user.mfa ? "Yes" : "No"}</TableCell>
+      <TableCell>
+        <Chip
+          label={user.mfa ? "Yes" : "No"}
+          size="small"
+          variant="outlined"
+          color={user.mfa ? "success" : "error"}
+        />
+      </TableCell>
       <TableCell>
         <Chip label={risk} size="small" color={RISK_COLORS[risk]} />
       </TableCell>
@@ -55,9 +62,9 @@ function UserRow({ user }) {
 
 export default function UserTable({ users }) {
   return (
-    <TableContainer component={Paper}>
+    <TableContainer component={Paper} variant="outlined">
       <Table>
-        <TableHead>
+        <TableHead sx={{ bgcolor: "#e8edf4", "& th": { fontWeight: 700 } }}>
           <TableRow>
             <TableCell>Human User</TableCell>
             <TableCell>Create Date</TableCell>

@@ -26,16 +26,37 @@ export default function App() {
 
   return (
     <>
-      <Box component="header" sx={{ bgcolor: "primary.main", color: "white", py: 3 }}>
-        <Container>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
-            User Security Dashboard
-          </Typography>
-          <Typography sx={{ opacity: 0.85 }}>
-            Password age, account activity and MFA status
-          </Typography>
-        </Container>
-      </Box>
+<Box component="header" sx={{ borderBottom: 1, borderColor: "divider", py: 3 }}>
+  <Container
+    sx={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      gap: 2,
+    }}
+  >
+    <div>
+      <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+        User Security Dashboard
+      </Typography>
+      <Typography color="text.secondary">
+        Password age, account activity and MFA status
+      </Typography>
+    </div>
+    <Box sx={{ textAlign: "center" }}>
+      <Box
+        component="img"
+        src="/company-logo.png"
+        alt="StratoCloud"
+        sx={{ height: 36, display: "block" }}
+      />
+      <Typography variant="caption" component="div" color="text.secondary">
+        Take-home project
+      </Typography>
+    </Box>
+  </Container>
+</Box>
 
       <Container component="main" sx={{ py: 3 }}>
         {loading && <CircularProgress />}

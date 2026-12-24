@@ -6,9 +6,10 @@ import App from "./App.jsx";
 
 const theme = createTheme({
   palette: {
-    primary: { main: "#1e3a5f" },
-    background: { default: "#f3f5f9" },
-  },
+  mode: "dark",
+  primary: { main: "#83c8ac" },
+  background: { default: "#1a212b", paper: "#252b37" },
+},
   shape: { borderRadius: 10 },
   typography: { fontFamily: '"Segoe UI", Roboto, Arial, sans-serif' },
 });

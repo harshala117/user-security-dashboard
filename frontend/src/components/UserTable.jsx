@@ -9,8 +9,8 @@ import {
 const RISK_COLORS = {
   Critical: "error", High: "warning", Medium: "info", Low: "success",
 };
-const RED = { bgcolor: "#fdecea", fontWeight: 600 };
-const ORANGE = { bgcolor: "#fff4e5", fontWeight: 600 };
+const RED = { bgcolor: "rgba(244, 67, 54, 0.18)", fontWeight: 600 };
+const ORANGE = { bgcolor: "rgba(255, 167, 38, 0.16)", fontWeight: 600 };
 
 function formatDate(date) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -64,7 +64,7 @@ export default function UserTable({ users }) {
   return (
     <TableContainer component={Paper} variant="outlined">
       <Table>
-        <TableHead sx={{ bgcolor: "#e8edf4", "& th": { fontWeight: 700 } }}>
+        <TableHead sx={{ bgcolor: "rgba(131, 200, 172, 0.14)", "& th": { fontWeight: 700 } }}>
           <TableRow>
             <TableCell>Human User</TableCell>
             <TableCell>Create Date</TableCell>
